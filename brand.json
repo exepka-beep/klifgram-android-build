@@ -1,0 +1,112 @@
+{
+  "_comment": "Единый конфиг бренда KlifGram.",
+  "product": {
+    "name": "KlifGram",
+    "short_name": "KlifGram",
+    "username_prefix": "klifgram",
+    "app_scheme": "klifgram",
+    "premium_name": "KlifGram Premium",
+    "stars_name": "KlifGram Stars",
+    "org_name": "KlifGram"
+  },
+  "replace": {
+    "_comment": "Правила замены строк в текстовых ресурсах клиентов. Порядок важен: длинные раньше коротких.",
+    "_android_overlay": "Android-конвейер накладывает overlay XTree Gram, поэтому в текстовых ресурсах уже стоит 'Xtreegram' вместо 'Telegram'. Поэтому правил две группы: сначала снимаем следы XTree Gram, потом добираем то, что XTree Gram сам не тронул. В Java применяется только группа XTree Gram — правило 'Telegram' там опасно (идентификаторы, t.me-ссылки, telegram.org).",
+    "rules": [
+      {
+        "from": "XTree Gram",
+        "to": "KlifGram",
+        "skip_after": [],
+        "skip_before": []
+      },
+      {
+        "from": "Xtreegram",
+        "to": "KlifGram",
+        "skip_after": [],
+        "skip_before": []
+      },
+      {
+        "from": "XTREEGRAM",
+        "to": "KLIFGRAM",
+        "skip_after": [],
+        "skip_before": []
+      },
+      {
+        "from": "Telegram",
+        "to": "KlifGram",
+        "skip_after": [
+          ".org",
+          ".ORG"
+        ],
+        "skip_before": [
+          "/"
+        ]
+      },
+      {
+        "from": "TELEGRAM",
+        "to": "KLIFGRAM",
+        "skip_after": [
+          ".ORG"
+        ],
+        "skip_before": [
+          "/"
+        ]
+      }
+    ]
+  },
+  "android": {
+    "_keystore_password_comment": "Пароля здесь НЕТ намеренно. Этот файл уезжает в публичный репозиторий сборки, а пароль ключа подписи — секрет. Он приходит на шаге ребрендинга: --keystore-password, переменная окружения ANDROID_KEYSTORE_PASSWORD или секрет GitHub ANDROID_KEYSTORE_PASSWORD. Локально пароль лежит в ../artifacts/KEYSTORE_INFO.txt.",
+    "app_name": "KlifGram",
+    "app_name_beta": "KlifGram Beta",
+    "package": "com.klifgram.messenger",
+    "namespace": "org.telegram.messenger.regular",
+    "flavor": "afat",
+    "keystore_file": "klifgram-release.keystore",
+    "keystore_alias": "klifgramkey",
+    "keystore_type": "PKCS12",
+    "keystore_keyalg": "RSA",
+    "keystore_keysize": 4096,
+    "keystore_validity_days": 10950,
+    "keystore_cert_sha256": "C5:5F:E8:4F:73:81:B4:C0:19:94:64:7C:BF:AE:5C:F5:15:6B:E5:73:A6:BE:56:DF:5C:EB:09:16:3B:CD:E6:CA"
+  },
+  "ios": {
+    "app_name": "KlifGram",
+    "bundle_id": "com.klifgram.messenger"
+  },
+  "desktop": {
+    "app_name": "KlifGram Desktop",
+    "short_app_name": "KlifGram",
+    "application_name": "KlifGramDesktop",
+    "company_name": "KlifGram",
+    "bundle_id": "com.klifgram.desktop",
+    "linux_app_id": "com.klifgram.desktop"
+  },
+  "pc_client": {
+    "_comment": "ПК-версия делается как в XTree Gram: берётся ГОТОВЫЙ билд OwpenGram Desktop с GitHub-релизов (owpengram/owpengram-desktop-client), сборка НЕ нужна. Клиент подключается к серверу через Add server (host:port) и сам подтягивает RSA-ключ и имя с /owpengram/server-info.",
+    "distribution": "prebuilt",
+    "source_releases": "https://github.com/owpengram/owpengram-desktop-client/releases",
+    "exe_name": "KlifGram.exe",
+    "server_name": "KlifGram",
+    "server_description": "Self-hosted KlifGram server.",
+    "server_icon_env": "TELESRV_OWPENGRAM_SERVER_ICON"
+  },
+  "server": {
+    "_comment": "KlifGram: домена нет, клиент ходит на IP. Домен появится — заменить domain/base_url.",
+    "domain": "2.26.81.72",
+    "base_url": "http://2.26.81.72",
+    "web_base_url": "http://2.26.81.72",
+    "advertise_ip": "2.26.81.72",
+    "public_listen_host": "127.0.0.1",
+    "server_port": 2398,
+    "dc_id": 2,
+    "default_country_code": "US",
+    "websocket_allowed_origins": "http://2.26.81.72",
+    "image_prefix": "ghcr.io/iamxvbaba/gramsrv",
+    "image_tag": "main"
+  },
+  "telegram_bot": {
+    "_comment": "Бот в настоящем Telegram для релея OTP и магазина. Токен вписать после создания у @BotFather.",
+    "username": "KlifGramAuth_bot",
+    "token": "PLACEHOLDER_BOT_TOKEN"
+  }
+}
