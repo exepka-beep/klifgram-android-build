@@ -70,12 +70,12 @@ jobs:
 
       # Версия. Совпадает с XTree Gram намеренно: это тот же код, и различать
       # сборки по номеру версии смысла нет — их различает applicationId.
-      APP_VERSION_CODE: "7043"
+      APP_VERSION_CODE: "7044"
       APP_VERSION_NAME: "12.10.1"
       APP_PACKAGE: com.klifgram.messenger
       APP_LABEL: KlifGram
       # versionCode afat = APP_VERSION_CODE * 10 + 9 (см. TMessagesProj_App/build.gradle).
-      EXPECTED_VERSION_CODE: "70439"
+      EXPECTED_VERSION_CODE: "70449"
 
       # Отпечаток сертификата ключа подписи KlifGram. Если APK подписан не им,
       # обновление поверх установленного приложения не встанет — лучше упасть здесь.
@@ -420,6 +420,8 @@ jobs:
           echo "ищу адрес сервера: $APP_SERVER_HOST"
           echo "ищу ключ сервера: ${KEY_BODY:0:24}..."
           python3 tools/scan_apk.py "$APK_PATH" \
+            --absent "KiteGrams" \
+            --absent "KITEGRAMS" \
             --present "$APP_SERVER_HOST" \
             --present "$APP_PACKAGE" \
             --present "$KEY_BODY" \

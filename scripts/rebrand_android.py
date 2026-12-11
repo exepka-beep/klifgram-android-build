@@ -91,8 +91,12 @@ except ImportError:  # pragma: no cover - скрипт всегда лежит �
 # Telegram — только к strings.xml, где текст не может быть идентификатором.
 XTREE_SOURCES = ("XTree Gram", "Xtreegram", "XTREEGRAM")
 
-# Файлы, которые надо просмотреть в поисках следов XTree Gram.
-JAVA_MARKERS = ("XTree Gram", "Xtreegram", "XTREEGRAM")
+# Старый бренд KiteGrams тоже может затесаться в overlay. В Java он не является
+# идентификатором (в отличие от `Telegram`), поэтому эти правила безопасны.
+OLD_BRAND_SOURCES = ("KiteGrams", "KITEGRAMS")
+
+# Файлы, которые надо просмотреть в поисках следов старых брендов.
+JAVA_MARKERS = XTREE_SOURCES + OLD_BRAND_SOURCES
 
 PEM_BEGIN = re.compile(r"^-----BEGIN [A-Z0-9 ]*PUBLIC KEY-----\s*$", re.M)
 PEM_END = re.compile(r"^-----END [A-Z0-9 ]*PUBLIC KEY-----\s*$", re.M)
@@ -101,6 +105,11 @@ PEM_END = re.compile(r"^-----END [A-Z0-9 ]*PUBLIC KEY-----\s*$", re.M)
 
 def xtree_rules():
     return [r for r in BRAND["replace"]["rules"] if r["from"] in XTREE_SOURCES]
+
+
+def code_rules():
+    """Правила для Java: старые бренды, но не `Telegram` (идентификаторы)."""
+    return [r for r in BRAND["replace"]["rules"] if r["from"] in JAVA_MARKERS]
 
 
 def all_rules():
@@ -250,12 +259,12 @@ def patch_strings(root: pathlib.Path, args, report: list) -> None:
 
 
 def patch_java(root: pathlib.Path, args, report: list) -> None:
-    """Следы XTree Gram в Java: комментарии и текстовые литералы.
+    """Следы старых брендов в Java: комментарии и текстовые литералы.
 
     Список файлов не задаётся руками — он ищется по содержимому. Так шаг
     остаётся верным и если overlay когда-нибудь пополнится новым файлом.
     """
-    rules = xtree_rules()
+    rules = code_rules()
     java_root = root / "src" / "main" / "java"
     if not java_root.is_dir():
         report.append("FAIL нет каталога %s" % java_root)
@@ -280,7 +289,7 @@ def patch_java(root: pathlib.Path, args, report: list) -> None:
             crlf = b"\r\n" in raw
             write_text(path, text.replace("\r\n", "\n") if crlf else text, crlf, raw, args.backup)
             touched += 1
-    report.append("OK   Java: следов XTree Gram %d, файлов изменено %d" % (hits, touched))
+    report.append("OK   Java: следов старых брендов %d, файлов изменено %d" % (hits, touched))
 
 
 def patch_servers(root: pathlib.Path, args, report: list) -> None:
@@ -361,7 +370,7 @@ def patch_servers(root: pathlib.Path, args, report: list) -> None:
 
 
 def find_leftovers(root: pathlib.Path) -> list:
-    """Где ещё остались следы XTree Gram, кроме gradle.properties.
+    """Где ещё остались следы старых брендов, кроме gradle.properties.
 
     gradle.properties исключён сознательно: там `Xtreegram` был только в
     APP_PACKAGE и RELEASE_KEY_*, и оба переписаны регекспами. Если бы мы искали и
@@ -388,13 +397,13 @@ def find_leftovers(root: pathlib.Path) -> list:
 def check(root: pathlib.Path, report: list) -> int:
     leftovers = find_leftovers(root)
     if leftovers:
-        report.append("FAIL остались следы XTree Gram в %d файлах:" % len(leftovers))
+        report.append("FAIL остались следы старых брендов в %d файлах:" % len(leftovers))
         for rel, found in leftovers[:20]:
             report.append("     %s (%s)" % (rel, ", ".join(found)))
         if len(leftovers) > 20:
             report.append("     ... и ещё %d" % (len(leftovers) - 20))
         return 1
-    report.append("OK   следов XTree Gram в дереве не осталось")
+    report.append("OK   следов старых брендов в дереве не осталось")
     return 0
 
 

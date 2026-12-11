@@ -65,6 +65,10 @@ DEFAULT_ABSENT = (
     "2.27.200.203",
     "XtreegramStore2026",
     "xtreegramkey",
+    # Старый бренд. Попадание в APK означает, что overlay или ребрендинг
+    # откатились к KiteGrams — именно этот случай и ловим.
+    "KiteGrams",
+    "KITEGRAMS",
 )
 
 

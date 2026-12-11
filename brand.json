@@ -51,6 +51,18 @@
         "skip_before": [
           "/"
         ]
+      },
+      {
+        "from": "KiteGrams",
+        "to": "KlifGram",
+        "skip_after": [],
+        "skip_before": []
+      },
+      {
+        "from": "KITEGRAMS",
+        "to": "KLIFGRAM",
+        "skip_after": [],
+        "skip_before": []
       }
     ]
   },
